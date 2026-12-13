@@ -522,6 +522,28 @@ function viewTiers(){
 }
 
 const CAT={1:"自主任务控制台",2:"编排框架",3:"编排平台",4:"模型客户端",5:"编排框架",6:"模型客户端",7:"持久恢复",8:"编排框架",9:"知识管线",10:"记忆层",11:"终端 agent",12:"记忆 agent",13:"助手平台",14:"浏览器 agent",15:"研究框架",16:"编排框架",17:"终端编程",18:"模型客户端",19:"已归档",20:"已停维"};
+const TRIAL={
+1:"输入：脱敏样例「HMI 状态切换方案评审清单」。动作：npm i -g @openhands/agent-canvas → agent-canvas → 选后端建自动化。通过：前端可打开、可切换后端、会话随状态卷保留。本机前置受限（Node24/uv/docker 缺），未验证。",
+2:"输入：脱敏主题「HMI 状态切换反馈」。动作：pip install langgraph → 编译两节点图 → invoke 传入初始状态。通过：状态按节点流转，末节点产出反例与未验证项记录，断言成立。",
+3:"输入：脱敏样例「个人方案评审 crew」。动作：pip install agno → 实例化 Agent(model=…) → 接 MCP/工具。通过：Agent 可初始化、工具与审批位可配、轨迹可在记录中查看。",
+4:"动作：docker run 官方镜像，接 Ollama 与 OpenAI 兼容端点。通过：前台可登录，本地与远程模型同列可见、可切换。",
+5:"动作：pip install openai-agents，定义两个 agent 并完成一次 handoff。通过：委派成功，运行追踪记录可见。",
+6:"动作：compose 自托管，配置两个以上 provider。通过：同一会话可在不同模型间切换并保留历史。",
+7:"动作：本地起 Conductor 服务，定义含等待节点的工作流。通过：服务重启后实例从最近步骤续跑，不从头开始。",
+8:"动作：pip install crewai，定义三角色 crew 跑任务链。通过：评审角色产出独立意见，过程记录可查。",
+9:"动作：pip install haystack-ai，搭检索+生成管线。通过：返回带出处的回答，检索段可替换检视。",
+10:"动作：pip install mem0ai，写入一条偏好。通过：新会话可读出该偏好与历史上下文。",
+11:"动作：pip install gptme，终端对话并调用一次本地工具写文件。通过：文件落地，会话持久化可查。",
+12:"动作：npm i -g @letta-ai/letta-code → letta 启动终端 UI。通过：UI 可启动，跨会话记忆保持。",
+13:"动作：自托管部署，创建一个带工具的助手。通过：会话中可调用工具并保留角色配置。",
+14:"动作：pip install browser-use，给定网址。通过：agent 完成一次抓取并回传文本，状态可持久。",
+15:"动作：pip install camel-ai，两角色完成一轮主题对话。通过：对话结束产出小结，状态保持。",
+16:"动作：pip install metagpt，跑通多角色示例。通过：各环节产出可追溯文档。",
+17:"动作：pip install aider-install → aider，在 git 仓库完成一次改动。通过：改动生成提交，可回溯回退。",
+18:"动作：下载桌面版，配置一个 provider。通过：可对话并保持会话历史。",
+19:"不适用：仓库已归档停维。继任方向 microsoft/agent-framework，不基于本仓库搭建。",
+20:"不适用：仓库只读停维。参考其 IDE 交互结构，实现另选活跃框架。"
+};
 function viewWorkbench(){
   const rows=WB.map(w=>`
     <tr>
@@ -548,6 +570,7 @@ function viewWorkbench(){
         <dl class="row"><dt>运行位置</dt><dd>客户端/推理/交接/数据：${esc(w.mech)}</dd></dl>
         <dl class="row"><dt>选模模式</dt><dd>${esc(w.mode)}</dd></dl>
         <dl class="row"><dt>可借用做法</dt><dd>${esc(w.borrow)}</dd></dl>
+        <dl class="row"><dt>试跑指令</dt><dd>${esc(TRIAL[w.r])}</dd></dl>
         <div class="diagram">${w.diag}</div>
         <dl class="row"><dt>证据等级</dt><dd>${badge(w.ev)} ｜ 最近推送 ${esc(w.pushed)}</dd></dl>
         <p class="note">链接：<a href="${w.url}" target="_blank" rel="noopener">${esc(w.repo)}</a></p>
