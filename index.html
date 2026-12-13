@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>个人 AI 工作流 · HMI/UX 转型工作台核验</title>
+<style>
+:root{
+  --bg:#f5f5f7; --ink:#1d1d1f; --ink2:#3a3a3c; --sub:#6e6e73; --line:#d2d2d7;
+  --card:#ffffff; --accent:#0071e3; --accent2:#0058b0;
+  --ok:#248a3d; --warn:#c93400; --amber:#b25000; --dark:#161617; --dark2:#232325;
+  --radius:18px; --radius-sm:12px;
+  --shadow:0 1px 2px rgba(0,0,0,.06),0 8px 24px rgba(0,0,0,.06);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro Display","Noto Sans SC","PingFang SC","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* ===== nav ===== */
+nav{position:sticky;top:0;z-index:50;background:rgba(245,245,247,.82);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.nav-in{max-width:1080px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;gap:22px;flex-wrap:wrap}
+.brand{font-weight:700;font-size:16px;letter-spacing:.01em}
+.brand span{color:var(--sub);font-weight:500}
+.nav-links{display:flex;gap:4px;flex-wrap:wrap;margin-left:auto}
+.nav-links button{font-family:var(--font);font-size:13.5px;color:var(--ink2);background:none;border:0;padding:7px 11px;border-radius:9px;cursor:pointer}
+.nav-links button:hover{background:rgba(0,0,0,.05)}
+.nav-links button.active{background:var(--ink);color:#fff}
+
+/* ===== hero ===== */
+.hero{padding:72px 0 40px}
+.hero .eyebrow{font-size:13px;color:var(--accent);font-weight:600;letter-spacing:.04em;text-transform:uppercase}
+.hero h1{font-size:clamp(30px,4.6vw,52px);line-height:1.08;font-weight:700;letter-spacing:-.02em;margin:16px 0 18px}
+.hero p.lead{font-size:clamp(16px,2vw,19px);color:var(--sub);max-width:680px}
+.hero .meta{margin-top:22px;display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--sub)}
+.hero .meta b{color:var(--ink2)}
+
+/* ===== sections / cards ===== */
+section{padding:34px 0}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:700;letter-spacing:-.01em;margin:8px 0 6px}
+.sec-sub{color:var(--sub);max-width:720px;margin-bottom:22px}
+.grid{display:grid;gap:16px}
+.g2{grid-template-columns:repeat(2,1fr)}
+.g3{grid-template-columns:repeat(3,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:22px;box-shadow:var(--shadow);transition:box-shadow .25s ease,transform .25s ease}
+.card:hover{transform:translateY(-2px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 14px 32px rgba(0,0,0,.10)}
+.card h3{font-size:17px;margin-bottom:8px}
+.card p{color:var(--ink2);font-size:14.5px}
+.card .muted{color:var(--sub);font-size:13px}
+
+/* ===== stat chips ===== */
+.chips{display:flex;gap:10px;flex-wrap:wrap;margin:18px 0}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;min-width:150px}
+.chip .n{font-size:24px;font-weight:700;letter-spacing:-.01em}
+.chip .l{font-size:12.5px;color:var(--sub);margin-top:2px}
+
+/* ===== tables ===== */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:var(--radius);background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:13.5px;min-width:720px}
+th,td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--sub);font-weight:600;font-size:12.5px;background:#fafafa}
+tr:last-child td{border-bottom:0}
+td .repo{font-weight:600}
+.score{font-variant-numeric:tabular-nums}
+.total{font-weight:700}
+
+/* ===== badge / evidence ===== */
+.badge{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);white-space:nowrap}
+.badge.ok{color:var(--ok);border-color:#bfe6c8}
+.badge.warn{color:var(--warn);border-color:#f3c2b3}
+.badge.amber{color:var(--amber);border-color:#ecd3b3}
+.badge.gray{color:var(--sub)}
+
+/* ===== tier blocks ===== */
+.tier{border-left:3px solid var(--line);padding-left:20px;margin:18px 0}
+.tier.t1{border-color:var(--accent)}
+.tier h3{font-size:16px}
+.tier .range{color:var(--sub);font-size:13px;margin-left:8px}
+.tier ul{margin:8px 0 0 18px;color:var(--ink2);font-size:14px}
+.tier li{margin:5px 0}
+
+/* ===== diagram ===== */
+.diagram{background:#fafafa;border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px;margin:12px 0;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:var(--ink2);overflow-x:auto}
+.diagram .node{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;display:inline-block;margin:3px 0}
+.diagram .arr{color:var(--sub)}
+
+/* ===== accordion ===== */
+.acc{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin:12px 0;overflow:hidden}
+.acc-head{width:100%;background:none;border:0;font-family:var(--font);display:flex;align-items:center;gap:12px;padding:16px 18px;cursor:pointer;text-align:left}
+.acc-head:hover{background:#fafafa}
+.acc-head .rank{font-weight:700;color:var(--sub);width:26px}
+.acc-head .name{font-weight:600;font-size:15px;flex:1}
+.acc-head .meta{font-size:12.5px;color:var(--sub)}
+.acc-body{padding:0 18px 18px;display:none}
+.acc.open .acc-body{display:block}
+.acc-body .row{display:grid;grid-template-columns:120px 1fr;gap:6px 14px;font-size:13.5px;margin:10px 0}
+.acc-body .row dt{color:var(--sub)}
+.acc-body .row dd{color:var(--ink2)}
+
+/* ===== flow (six layer) ===== */
+.flow{display:grid;gap:10px;margin:16px 0}
+.flow .step{display:flex;gap:14px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:var(--radius-sm);padding:14px 16px}
+.flow .step .idx{width:26px;height:26px;border-radius:8px;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600;flex:none}
+.flow .step h4{font-size:14.5px}
+.flow .step p{font-size:13px;color:var(--sub)}
+
+/* ===== risk list ===== */
+.risk{display:grid;grid-template-columns:34px 1fr;gap:4px 14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.risk:last-child{border-bottom:0}
+.risk .num{font-weight:700;color:var(--sub)}
+.risk h4{font-size:14.5px}
+.risk p{font-size:13.5px;color:var(--ink2)}
+
+/* ===== dark band ===== */
+.band{background:var(--dark);color:#f5f5f7;border-radius:24px;padding:36px;margin:24px 0}
+.band h2{color:#fff}
+.band .sec-sub{color:#a1a1a6}
+.band .card{background:var(--dark2);border-color:#333336}
+.band .card h3{color:#fff}
+.band .card p{color:#c7c7cc}
+
+/* ===== verify / value ===== */
+.value-item{border:1px solid var(--line);border-radius:var(--radius);padding:20px;background:var(--card);margin:14px 0}
+.value-item h3{font-size:16px;margin-bottom:6px}
+.value-item .vgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
+.value-item .vgrid div{background:#fafafa;border-radius:var(--radius-sm);padding:12px}
+.value-item .vgrid b{display:block;font-size:13px;margin-bottom:3px}
+.value-item .vgrid span{font-size:12.5px;color:var(--sub)}
+
+/* ===== reveal ===== */
+.reveal{opacity:0;transform:translateY(14px);transition:opacity .5s ease,transform .5s ease}
+.reveal.in{opacity:1;transform:none}
+
+footer{padding:40px 0 60px;color:var(--sub);font-size:13px}
+.disclaimer{margin-top:18px;padding-top:18px;border-top:1px solid var(--line);font-size:12.5px;color:var(--sub)}
+.note{font-size:12.5px;color:var(--sub);margin-top:10px}
+
+/* category chips */
+.cat{display:inline-block;font-size:11.5px;color:var(--sub);border:1px solid var(--line);border-radius:8px;padding:1px 8px;margin-top:3px}
+/* score bar */
+.bar{height:5px;border-radius:99px;background:#ececef;overflow:hidden;min-width:54px;margin-top:4px}
+.bar i{display:block;height:100%;border-radius:99px;background:var(--accent)}
+/* legend */
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin:12px 0;font-size:12.5px;color:var(--sub)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+/* hero split */
+.hero-split{display:grid;grid-template-columns:1.2fr .8fr;gap:32px;align-items:center}
+.hero-art{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:20px;box-shadow:var(--shadow)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.8}}
+.hero-art rect[fill="#1d1d1f"]{animation:pulse 3.2s ease-in-out infinite}
+@keyframes dashflow{to{stroke-dashoffset:-14}}
+.hero-art path[stroke-dasharray]{animation:dashflow 1.6s linear infinite}
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .reveal{opacity:1;transform:none}
+}
+@media(max-width:820px){
+  .hero-split{grid-template-columns:1fr}
+  .g2,.g3{grid-template-columns:1fr}
+  .value-item .vgrid{grid-template-columns:1fr}
+  .acc-body .row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-in">
+    <div class="brand">AI 工作流核验 <span>· HMI/UX 转型</span></div>
+    <div class="nav-links" id="navLinks"></div>
+  </div>
+</nav>
+
+<main id="app"></main>
+
+<footer>
+  <div class="wrap">
+    <div>主题：个人 AI 工作流（HMI/UX 转型）——本地/远程模型与多智能体工作台的选型、证据与本机试跑。</div>
+    <div class="note">检索日期 2026-12-14；Stars 仅作同分参考；未接远程模型凭证，框架内真实模型调用均记为未验证。</div>
+    <div class="disclaimer">【声明】以上输出仅作为多维度参考，AI 存在概率性局限，最终决策由我本人做出。</div>
+  </div>
+</footer>
+
+<script>
+/* ================= 数据 ================= */
+const NAV=[
+  {id:"home",label:"总览"},
+  {id:"standard",label:"专家标准"},
+  {id:"tiers",label:"分层用法"},
+  {id:"workbench",label:"20 工作台"},
+  {id:"checklist",label:"转型清单"},
+  {id:"models",label:"模型核对"},
+  {id:"scale",label:"100 倍分析"},
+  {id:"value",label:"价值验证"},
+];
+
+const TIERS=[
+  {t:"30w–80w",role:"成熟算法 / AI 后端 / 资深产品 / HMI·游戏 AI 交互（当前区间）",
+   pos:"AI 是效率放大器，把工程、实验、方案文档的吞吐量拉满。",
+   use:["写原型代码、调试、读摘要、出基线方案、写测试用例、整理日志、可视化、写 PRD、评审自查",
+        "人工定框架，AI 填细节；人工全量审核、跑测试、埋 case",
+        "不指望 AI 替自己做架构、指标取舍、风险判断"],
+   trap:"卡点：把 AI 初稿当最终结论，缺验证与边界校验。"},
+  {t:"100w–300w",role:"核心算法 / 模型训练 / 高级研究员 / 垂直方向负责人",
+   pos:"AI 是自动化实验台，批量跑消融、扫超参、对比基线、复现论文。",
+   use:["自建小型 Agent 工作流：拉论文、复现代码、跑 Ablation、记指标、出对比图",
+        "写评估集，用 LLM-as-judge 把主观效果变成可迭代指标",
+        "多模型交叉找漏洞；自己聚焦选方向、设计假设、解读失败案例"],
+   trap:"价值：稳定产出 SOTA 结果、可控的迭代节奏。"},
+  {t:"500w–千万",role:"顶尖研究员 / 技术负责人 / 首席科学家 / 顶格博士",
+   pos:"AI 是假设生成器 + 红队对手；人定义问题、设计评估范式、决定资源投向。",
+   use:["设计新 Benchmark、新评估范式，别人用老指标时他造新标尺",
+        "搭自改进闭环，Agent 自动迭代，人做高阶复盘、叫停错误路线",
+        "对抗推演失败路径、安全隐患、商业陷阱；争取万卡级算力"],
+   trap:"薪酬大头是限制性股权与长期激励，公司赌下一个里程碑。"},
+  {t:"上亿级",role:"基座负责人 / 实验室创始人 / 路线负责人 / 算力·资本操盘人",
+   pos:"AI 是沙盘，推演路线、权衡算力/人才/资本机会成本；人下注，承担不对称风险。",
+   use:["推演多条路线概率分布：成功率、算力消耗、竞品进度、安全风险",
+        "Agent 批量模拟产品、市场、监管、算力供给的多种情景",
+        "AI 不替他下注，只给压力测试、反方论点、失效推演"],
+   trap:"本质是路线决策权的期权对价；路线错则价值归零。"},
+];
+
+const WB=[
+ {r:1,name:"OpenHands",repo:"OpenHands/OpenHands",url:"https://github.com/OpenHands/OpenHands",ver:"v1.54.0",stars:"95.5k",lic:"MIT",pushed:"2026-12-13",
+  s:{biz:82,coop:84,rec:80,maint:93},total:83.3,ev:["warn","实测受限：前置缺 Node24 / uv / Docker"],
+  mode:"按后端 / Profile 手动切换为主",
+  mech:"前端画布统一接入多个 agent 后端；后端可跑本机 / Docker / VM / 云；自带模型 Profile，支持 ACP 第三方 agent；自动化接 Slack/GitHub/Linear；状态卷保留，/alive 健康检查让崩溃显性报错。",
+  borrow:"多后端统一画布 + 状态卷保留 + 失败可见健康检查；把 coding agent 当常驻工程队，人定方向、审结果。",
+  diag:`<span class="node">本机前端画布</span> <span class="arr">─切换后端─▶</span> <span class="node">本机 / Docker / VM / 云</span><br><span class="arr">│</span> 任务分解 · 执行 · 审查　<span class="arr">│</span> 状态卷保留 · 健康检查 · 失败显性化`},
+ {r:2,name:"LangGraph",repo:"langchain-ai/langgraph",url:"https://github.com/langchain-ai/langgraph",ver:"1.3.3",stars:"46.3k",lic:"MIT",pushed:"2026-12-13",
+  s:{biz:78,coop:72,rec:92,maint:95},total:80.7,ev:["ok","实测通过：编排结构；模型调用未接框架"],
+  mode:"代码内按节点配置模型",
+  mech:"低层编排框架，长时运行有状态 agent；持久执行故障后断点恢复；human-in-the-loop 可检查/修改状态；短期工作记忆 + 长期持久记忆；LangSmith 追踪路径与状态转移。",
+  borrow:"图节点分工 + 检查点断点恢复 + 中断点人工审查；把生成—评审—复盘做成可恢复状态机。",
+  diag:`<span class="node">START</span> <span class="arr">▶</span> <span class="node">规划节点</span> <span class="arr">▶</span> <span class="node">评审节点</span> <span class="arr">▶</span> <span class="node">复盘节点</span> <span class="arr">▶</span> <span class="node">END</span><br><span class="arr">│</span> 检查点落库：崩溃后从最近节点续跑　<span class="arr">│</span> 中断点：人工改状态后继续`},
+ {r:3,name:"Agno",repo:"agno-agi/agno",url:"https://github.com/agno-agi/agno",ver:"v3.3.3",stars:"43.5k",lic:"Apache-2.0",pushed:"2026-12-12",
+  s:{biz:80,coop:72,rec:88,maint:90},total:80.2,ev:["gray","源码/文档可见；导入与结构实测"],
+  mode:"按 agent 配置模型",
+  mech:"AgentOS 上跑 durable 服务；agents/teams/workflows 组合；内置 API 与 MCP；认证、角色权限、resume/replay、人工审批、调度、持久执行；PG 存会话/记忆/活动；UI 审查会话、看轨迹、管知识。",
+  borrow:"持久队列 + 回放(replay) + 人工审批点 + 轨迹可查；人设方向审结果，agent 拥有执行。",
+  diag:`<span class="node">Agent</span> <span class="arr">▶</span> <span class="node">Team / Workflow 路由·条件·循环·并行</span><br><span class="arr">│</span> durable queue：后台任务重启后状态可追踪　<span class="arr">│</span> approval：敏感动作先审后执行　<span class="arr">│</span> tracing：轨迹/工具调用/失败可检视`},
+ {r:4,name:"Open WebUI",repo:"open-webui/open-webui",url:"https://github.com/open-webui/open-webui",ver:"v0.14.0",stars:"161.0k",lic:"待核验(Other)",pushed:"2026-12-13",
+  s:{biz:76,coop:82,rec:64,maint:75},total:75.3,ev:["gray","源码/文档可见；license 待核验"],
+  mode:"会话级手动切换",
+  mech:"可完全离线运行；Ollama 接本地模型，OpenAI 兼容 API 接本地/云模型；ACP 接入 agent；自带会话、文件、知识管理。",
+  borrow:"本地/远程模型统一入口 + 离线可用；适合作为个人工作台的聊天与素材前台。",
+  diag:`<span class="node">WebUI 前台</span> <span class="arr">─Ollama─▶</span> <span class="node">本地模型</span>　<span class="arr">─兼容API─▶</span> <span class="node">云模型</span>　<span class="arr">─ACP─▶</span> <span class="node">外部 agent</span>`},
+ {r:5,name:"OpenAI Agents SDK",repo:"openai/openai-agents-python",url:"https://github.com/openai/openai-agents-python",ver:"v0.27.0",stars:"31.2k",lic:"MIT",pushed:"2026-12-13",
+  s:{biz:72,coop:75,rec:70,maint:95},total:74.8,ev:["gray","源码/文档可见"],
+  mode:"按 agent 配置模型",
+  mech:"provider-agnostic，支持 OpenAI 接口与 100+ LLM；Agents 带指令/工具/护栏/handoffs；agent-as-tool 委派；护栏做输入输出校验；内置 HITL、会话历史、运行追踪。",
+  borrow:"护栏校验 + handoff 委派 + 内置追踪；轻量搭主 agent 调专用子 agent 的闭环。",
+  diag:`<span class="node">主 Agent</span> <span class="arr">─handoff/tool─▶</span> <span class="node">子 Agent 专用任务</span><br><span class="arr">│</span> guardrails：输入/输出校验　<span class="arr">│</span> sessions：跨运行历史　<span class="arr">│</span> tracing：运行可追踪`},
+ {r:6,name:"LibreChat",repo:"LibreChat-AI/LibreChat",url:"https://github.com/LibreChat-AI/LibreChat",ver:"无 release",stars:"48.2k",lic:"MIT",pushed:"2026-12-13",
+  s:{biz:74,coop:78,rec:62,maint:90},total:74.4,ev:["gray","源码/文档可见"],
+  mode:"会话手动切换",
+  mech:"统一接入 OpenAI/Anthropic/Gemini/Ollama；支持 MCP 工具；会话分支、多人协作；可接自定义端点。",
+  borrow:"多模型同台对比 + MCP 工具接入；同一问题在不同模型间切换比对。",
+  diag:`<span class="node">LibreChat</span> <span class="arr">─▶</span> <span class="node">OpenAI / Anthropic / Gemini / Ollama</span>　<span class="arr">─MCP─▶</span> <span class="node">外部能力</span>`},
+ {r:7,name:"Conductor",repo:"conductor-oss/conductor",url:"https://github.com/conductor-oss/conductor",ver:"v3.34.12",stars:"32.6k",lic:"Apache-2.0",pushed:"2026-12-13",
+  s:{biz:68,coop:62,rec:94,maint:90},total:73.6,ev:["gray","源码/文档可见"],
+  mode:"任务级配置模型",
+  mech:"Netflix 起源的持久执行编排器；每个完成步骤落库，崩溃/发布/长等待后断点续跑而非重来；支持微服务与 AI agent。",
+  borrow:"逐步落库 + 断点续跑；长流程任务的可靠性底座。",
+  diag:`<span class="node">任务A</span> <span class="arr">─落库─▶</span> <span class="node">任务B</span> <span class="arr">─落库─▶</span> <span class="node">任务C</span><br>崩溃/重启后：从最近已完成步骤续跑，不从头开始`},
+ {r:8,name:"CrewAI",repo:"crewAIInc/crewAI",url:"https://github.com/crewAIInc/crewAI",ver:"1.15.52",stars:"61.8k",lic:"MIT",pushed:"2026-12-12",
+  s:{biz:76,coop:70,rec:64,maint:92},total:73.4,ev:["gray","源码/文档可见"],
+  mode:"按 agent 配置模型",
+  mech:"按角色组织自主 agent crew；任务分工、委派、流程；支持 MCP 工具；带记忆与过程记录。",
+  borrow:"研究员 + 设计师 + 评审 角色分工；评审设为独立角色，避免自卖自夸。",
+  diag:`<span class="node">Researcher</span> <span class="arr">▶</span> <span class="node">Designer</span> <span class="arr">▶</span> <span class="node">Reviewer</span><br>角色目标 · 工具(MCP) · 任务顺序 · 过程记忆`},
+ {r:9,name:"Haystack",repo:"deepset-ai/haystack",url:"https://github.com/deepset-ai/haystack",ver:"v3.6.0",stars:"27.2k",lic:"Apache-2.0",pushed:"2026-12-11",
+  s:{biz:70,coop:68,rec:66,maint:92},total:70.8,ev:["gray","源码/文档可见"],
+  mode:"组件配置模型",
+  mech:"Python 模块化管线；显式控制检索、路由、记忆、生成；可搭 RAG、多模态、语义搜索、自主 agent；架构透明、可按需改造。",
+  borrow:"显式管线 + 检索可控；规范原文、面试反馈做成可检索知识库再生成。",
+  diag:`<span class="node">检索器</span> <span class="arr">▶</span> <span class="node">路由</span> <span class="arr">▶</span> <span class="node">记忆</span> <span class="arr">▶</span> <span class="node">生成器</span>　每段可替换 · 可检视 · 可评测`},
+ {r:10,name:"Mem0",repo:"mem0ai/mem0",url:"https://github.com/mem0ai/mem0",ver:"ts-v3.3.1",stars:"70.4k",lic:"Apache-2.0",pushed:"2026-12-11",
+  s:{biz:62,coop:70,rec:72,maint:90},total:69.2,ev:["gray","源码/文档可见"],
+  mode:"不限",
+  mech:"为 AI agent 提供记忆基础设施；可自托管；跨会话留存偏好与事实；作为层嵌入现有工作流，不是独立工作台。",
+  borrow:"独立记忆层；转型中的约束、反馈、偏好沉淀为可复用记忆。",
+  diag:`<span class="node">Agent</span> <span class="arr">↔</span> <span class="node">Mem0 记忆层</span> <span class="arr">↔</span> <span class="node">向量/存储</span>　写入偏好/事实 · 读取历史上下文`},
+ {r:11,name:"gptme",repo:"gptme/gptme",url:"https://github.com/gptme/gptme",ver:"v0.39.0",stars:"4.5k",lic:"MIT",pushed:"2026-12-13",
+  s:{biz:68,coop:70,rec:62,maint:85},total:69.1,ev:["gray","源码/文档可见"],
+  mode:"配置切换",
+  mech:"终端内 agent，配本地工具（写文件、shell 等）；支持 MCP；多 provider 含 Ollama；会话持久化与记忆。",
+  borrow:"终端常驻 + 本地工具闭环；轻量个人助理，素材整理与命令执行一体。",
+  diag:`<span class="node">终端 gptme</span> <span class="arr">─本地工具─▶</span> 文件/shell　<span class="arr">─MCP─▶</span> 外部能力　<span class="arr">─Ollama/远程─▶</span> 模型`},
+ {r:12,name:"Letta",repo:"letta-ai/letta",url:"https://github.com/letta-ai/letta",ver:"0.16.8",stars:"25.7k",lic:"Apache-2.0",pushed:"2026-10-18",
+  s:{biz:68,coop:66,rec:74,maint:70},total:68.8,ev:["gray","源码/文档可见；代码已迁 letta-code"],
+  mode:"配置模型",
+  mech:"前身 MemGPT；构建可随时间学习改进的有状态 agent；当前源码在 letta-ai/letta-code（harness、终端 UI、App Server、channels、运行时）。",
+  borrow:"长期记忆 + 自我改进结构；长期个人助理形态参考。",
+  diag:`<span class="node">Stateful Agent</span> <span class="arr">↔</span> 记忆块(可读写) <span class="arr">↔</span> 持久存储　跨会话保持身份与事实`},
+ {r:13,name:"LobeHub",repo:"lobehub/lobehub",url:"https://github.com/lobehub/lobehub",ver:"v2.3.9",stars:"86.6k",lic:"待核验(Other)",pushed:"2026-12-13",
+  s:{biz:70,coop:70,rec:62,maint:72},total:68.6,ev:["gray","源码/文档可见；license 待核验"],
+  mode:"会话切换",
+  mech:"在团队已有聊天中加入 super-agent；agent 自主承接工作并逐周改进；助手/角色市场；多 provider 接入。",
+  borrow:"角色市场 + 持续改进节奏；参考其助手配置结构组织个人 agent 角色。",
+  diag:`<span class="node">团队聊天</span> <span class="arr">↔</span> <span class="node">Super Agent</span> <span class="arr">↔</span> 工具/知识库　自主承接 · 每周迭代 · 角色可复用`},
+ {r:14,name:"Browser Use",repo:"browser-use/browser-use",url:"https://github.com/browser-use/browser-use",ver:"1.0.12",stars:"123.4k",lic:"MIT",pushed:"2026-12-12",
+  s:{biz:66,coop:64,rec:62,maint:90},total:67.0,ev:["gray","源码/文档可见；基准成绩需复测"],
+  mode:"外接配置",
+  mech:"面向 AI agent 的隐身浏览器基础设施；提供 MCP；执行网页操作、抓取、填表；状态可持久，带审批点。",
+  borrow:"浏览器动作自动化；抓岗位 JD、整理公开资料、填表等重复网页动作。",
+  diag:`<span class="node">Agent 决策</span> <span class="arr">─MCP─▶</span> <span class="node">浏览器</span> 打开/点击/填表/抓取　状态持久 · 审批点 · 结果回传`},
+ {r:15,name:"CAMEL",repo:"camel-ai/camel",url:"https://github.com/camel-ai/camel",ver:"v0.2.90",stars:"18.1k",lic:"Apache-2.0",pushed:"2026-12-10",
+  s:{biz:64,coop:66,rec:60,maint:90},total:66.4,ev:["gray","源码/文档可见"],
+  mode:"配置模型",
+  mech:"多智能体角色扮演框架；agent 间协作与对话；带状态与记忆；偏研究与实验场景。",
+  borrow:"双角色对抗演练；两个 agent 分别站方案方与评审方对话，暴露漏洞。",
+  diag:`<span class="node">Role A</span> <span class="arr">⇄</span> 对话协作/对抗 <span class="arr">⇄</span> <span class="node">Role B</span>　状态保持 · 记忆积累 · 目标驱动`},
+ {r:16,name:"MetaGPT",repo:"FoundationAgents/MetaGPT",url:"https://github.com/FoundationAgents/MetaGPT",ver:"v0.8.1",stars:"71.6k",lic:"MIT",pushed:"2026-01-21",
+  s:{biz:70,coop:68,rec:58,maint:55},total:65.5,ev:["amber","源码/文档可见；更新停滞"],
+  mode:"配置模型",
+  mech:"给 GPT 分配不同角色形成协作实体；多 agent 完成复杂任务；支持 Ollama 等本地模型；流程产物留痕。",
+  borrow:"角色流水线产物；产品/设计/评审各环节产出可追溯文档。",
+  diag:`<span class="node">Product</span> <span class="arr">▶</span> <span class="node">Architect</span> <span class="arr">▶</span> <span class="node">Engineer</span> <span class="arr">▶</span> <span class="node">QA</span>　角色契约 · 产物交接 · 流程记录`},
+ {r:17,name:"Aider",repo:"Aider-AI/aider",url:"https://github.com/Aider-AI/aider",ver:"v0.86.0",stars:"50.5k",lic:"Apache-2.0",pushed:"2026-05-22",
+  s:{biz:62,coop:66,rec:64,maint:70},total:64.4,ev:["gray","源码/文档可见；推送放缓"],
+  mode:"命令配置",
+  mech:"终端内与 LLM 结对编程；直接在代码库上改；git 提交留痕；支持多模型含本地模型。",
+  borrow:"git 提交作为审查留痕；每步改动可回溯、可回退。",
+  diag:`<span class="node">终端 aider</span> <span class="arr">↔</span> 代码库文件 <span class="arr">↔</span> git 提交历史　对话驱动改动 · 提交留痕 · 可回退`},
+ {r:18,name:"Chatbox",repo:"chatboxai/chatbox",url:"https://github.com/chatboxai/chatbox",ver:"v1.25.0",stars:"42.7k",lic:"GPL-3.0",pushed:"2026-12-11",
+  s:{biz:66,coop:60,rec:58,maint:60},total:62.0,ev:["gray","源码/文档可见；GPL 传染性"],
+  mode:"手动切换",
+  mech:"跨桌面客户端（Win/Mac/Linux）；接 ChatGPT、Claude 等；本地模型支持有限；会话历史。",
+  borrow:"轻量前台对话；适合纯问答与文稿，不承担编排与审查闭环。",
+  diag:`<span class="node">桌面客户端</span> <span class="arr">─远程API─▶</span> 各 LLM　会话历史 · 无多 agent 编排`},
+ {r:19,name:"AutoGen（已归档）",repo:"microsoft/autogen",url:"https://github.com/microsoft/autogen",ver:"python-v0.7.5",stars:"62.0k",lic:"CC-BY-4.0*",pushed:"2026-11-12",
+  s:{biz:66,coop:66,rec:55,maint:20},total:59.2,ev:["warn","仓库已归档停维，不建议生产使用"],
+  mode:"—",
+  mech:"多 agent 自主或与人协作对话框架；仓库已归档，不再提供 bug 修复、安全补丁与新功能；官方建议迁移 Microsoft Agent Framework。",
+  borrow:"仅作历史参考；多 agent 对话设计思路可借鉴，实现请走继任框架。",
+  diag:`<span class="badge warn">已归档</span> 依赖漏洞可能无人修复；敏感数据场景不建议继续使用。继任：microsoft/agent-framework`},
+ {r:20,name:"Continue（只读停维）",repo:"continuedev/continue",url:"https://github.com/continuedev/continue",ver:"v2.0.0",stars:"36.7k",lic:"Apache-2.0",pushed:"2026-12-09",
+  s:{biz:60,coop:68,rec:56,maint:25},total:58.1,ev:["warn","仓库只读停维，新项目不建议基于它搭建"],
+  mode:"—",
+  mech:"开源 coding agent（CLI / VS Code / JetBrains）；仓库已只读，不再积极维护；最终 2.0.0 为收尾版本。",
+  borrow:"参考其 IDE 内交互与配置结构；实现另选活跃框架。",
+  diag:`<span class="badge warn">只读停维</span> 停维后问题与兼容不再跟进；参考交互结构，实现另选活跃框架。`},
+];
+
+const RISKS=[
+ ["信息过载型分析瘫痪","取消固定情报任务；有具体岗位或要验证公司时再临时搜；每天 2 小时从“看情报”改为“改作品集/投递”。"],
+ ["完美主义作品集陷阱","设硬截止：本周五前发出 3 个可投递案例，先够用版（交互逻辑+视觉+动效意图），面试反馈后再迭代。"],
+ ["城市选择过度优化","本周同时投成都、重庆各 5–8 个岗，用真实回复率定重心，不再继续分析“哪个更优”。"],
+ ["薪酬锚定过高","拆两层：第一层“能进体系的岗位”（可略低于理想），第二层“理想薪资岗”；先保第一层有投递与面试。"],
+ ["沉没成本绑定游戏经验","简历/作品集开头先写“能解决座舱交互的什么问题”，游戏经验只放可迁移部分。"],
+ ["全有或全无的转型思维","接受中间态：供应商岗、车载外包、游戏公司车载项目都算过渡；目标改为“先进入汽车相关交互领域”。"],
+ ["工具跳跃症","本月只深挖一个工具到能出完整案例（Kanzi 或 Unity 座舱交互），其余进“以后再看”清单。"],
+ ["确认偏误","每次看岗位强制记一条“对我不利的信息”（如明确要求车企经验）；每周复盘反面数据。"],
+ ["并行项目精力分散","当前只留主线 HMI 作品集案例；其余暂停或降级周末可做，主线完成前不开新项目。"],
+ ["外部验证依赖","用“投递数量 + 面试反馈”替代“准备程度感觉”；每周固定投递量为进度指标。"],
+ ["年龄时间焦虑放大","把“30 岁窗口”改写为“还有 2–3 年系统转型”；以 90 天为单位看进展，不问“是不是已经晚了”。"],
+ ["低估量产流程与组织经验","案例主动写约束条件（硬件限制、跨部门协作、版本迭代）；面试主动问流程，不只讲会什么工具。"],
+ ["FOMO 机会成本恐惧","新工具/方向出现先问“是否比当前主线更优先”；不是就记下，下周再看，不立刻启动。"],
+ ["短期与长期积累错位","每天留一个“不可见进度”动作（写交互说明、整理面试复盘），不只做快速出结果的内容。"],
+ ["自我叙事固化","标题改问题导向：“如何在座舱场景做状态切换与反馈”，不用“游戏交互设计师的 HMI 尝试”。"],
+ ["风险规避伪装成准备","设“准备完成”硬指标：3 个案例 + 简历更新完毕即开始投递，达标后不再继续优化。"],
+ ["比较对象错位","对标“同样从游戏/互联网转 HMI 的人”，看其路径与作品集结构，而非已在车企几年的设计师。"],
+ ["AI 能力高估","作品集 AI 生成部分标注“AI 辅助 + 人工决策过程”；面试讲“为什么这样处理约束”，不讲“生成得多快”。"],
+ ["目标漂移","当前唯一优先级写成一句话：“本月完成并投递 3 个 HMI 案例”；新想法先记录，不改优先级。"],
+ ["负面自我对话闭环","出现“还没准备好”立刻转最小行动（投一岗、改一页、联系一人），用行动打断循环，不再分析。"],
+];
+
+const MODELS=[
+ ["第一性原理","是否剥掉惯例类比，拆到不可推翻的基础事实再推导？","七问拆解 + 专家差距分析","ok"],
+ ["系统思维","是否看清要素、关系、反馈回路与延迟？","六层工作流 + 三路径总图","ok"],
+ ["概率思维","是否估算胜率与风险分布，接受随机性？","证据分级 + 待核验标注","amber"],
+ ["复利思维","哪些收益可叠加自我强化？区分一次性与滚雪球？","沉淀层：评估集/模板/反例库","ok"],
+ ["逆向思维","先想怎么搞砸，避开失败条件再正向推进？","风险 20 条 + 反例留痕","ok"],
+ ["二阶思维","是否看到第二、三层连锁结果？","转型中间态与过渡路径分析","amber"],
+ ["机会成本","选 A 放弃的 B、C 价值是否计入？","砍 30% 冗余 + 主线优先级","ok"],
+ ["边际思维","再多投一份的增量收益是否高于平均？","重复第二次再上工具/自动化","amber"],
+ ["均值回归","极端好坏表现是否会回归基准？","单次反馈不做长期判断","warn"],
+ ["奥卡姆剃刀","同等解释下最简假说优先？","不提前工程化，先手工跑通闭环","ok"],
+ ["证实偏差","是否主动找反证对冲？","对抗层 + 强制记录不利信息","ok"],
+ ["认知偏误清单","锚定/损失厌恶/禀赋/可得性是否自检？","薪酬锚定、沉没成本、比较对象自检","amber"],
+ ["峰终定律","体验记忆由最高点与结束感受决定？","案例叙事与面试收尾设计","warn"],
+ ["福格行为模型","动机、能力、触发是否同时到位？","最小行动打断循环","amber"],
+ ["心智模型（地图≠疆域）","脑中理解是否等于真实世界？","一手素材优先，避免主观臆断","ok"],
+ ["能力圈","是否只在圈内高信心决策，圈外谨慎？","边界声明 + 待核验标注","ok"],
+ ["囚徒困境","个体理性是否导致集体更差？协作激励？","团队/外包协作场景参考","warn"],
+ ["代理问题","代理人与委托人目标是否错位？","供应商/外包/考核指标核对","amber"],
+ ["反脆弱","结构是否在波动中变强？","主线 + 并行兜底的反脆弱组合","ok"],
+];
+/* 注：原清单第 13 项“元偏误”并入认知偏误清单；全表 19 行对应原 20 模型，合并项已标注。 */
+
+const CHECKLIST=[
+ ["哪些照搬行业惯例？哪些只是历史习惯，不是真理？","惯例：先讲游戏转行史、站点大而全、学完工具再投、一步到位、进 OEM 才算成功。待核验：真实门槛是座舱场景的状态切换/反馈/容错设计能力，知识可边做边补。"],
+ ["基础构成单元是什么？基础成本多少？溢价在哪？","单元=一手素材+评估标准+验证记录+反例。基础成本=本地模型+免费框架+自己时间，现金很低。溢价在：把 AI 包装当能力、为工具全集付费、情绪价值型“准备感”。"],
+ ["需求是谁的？原始问题还在吗？哪些可删？何时提速上工具？","底层需求=提高转型决策质量、放大 AI 能力。原始问题仍在：缺可检验案例、缺外部反馈、能力未对齐。删掉：并行新项目、情报刷岗、无反馈打磨。动作重复第二次且标准明确时再上自动化。"],
+ ["规模极大后问题还在吗？从零重做怎么做？","放大后时间是唯一瓶颈，问题变成标准可否复用、回路能否自动跑。从零：先定评审维度→跑通生成-对照-反例-复盘闭环→沉淀模板反例→再考虑编排与自动化。"],
+ ["护城河是静态资源还是交付能力？被抄怎么办？","资料清单模板可被复制；可迭代能力（定义问题、设计标准、搭回路、从失败提炼规则、约束下取舍）难抄。壁垒留在判断过程，持续迭代反例库与复盘记录。"],
+ ["只为赚钱还是创造价值？最坏结果？被沉没成本绑架？","短期获体系内岗位与合理薪酬，长期做复杂体验系统创造者；价值落点是把座舱状态/反馈/容错做清楚。最坏：周期拉长、薪酬低于预期、部分岗要求车企经验。以中间态兜底。"],
+ ["先砍哪 30% 冗余？驱动力？危机怎么处理？","砍：情报刷岗、并行新项目、工具跳跃、无反馈打磨、无关素材整理。驱动力=90 天可见进展（投递数/反馈/案例）。危机先保主线，其余降级周末；负面循环立刻切最小行动。"],
+];
+</script>
+<script>
+/* ================= 渲染 ================= */
+const app=document.getElementById("app");
+const navLinks=document.getElementById("navLinks");
+
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+
+NAV.forEach(n=>{
+  const b=document.createElement("button");
+  b.textContent=n.label; b.dataset.id=n.id;
+  b.onclick=()=>location.hash="#/"+n.id;
+  navLinks.appendChild(b);
+});
+
+function badge(ev){const [k,t]=ev;const map={ok:"ok",warn:"warn",amber:"amber",gray:"gray"};return `<span class="badge ${map[k]}">${esc(t)}</span>`}
+
+function viewHome(){
+  const art=`
+  <div class="hero-art">
+    <svg viewBox="0 0 320 220" width="100%" role="img" aria-label="工作流循环示意：本地与远程模型接入编排，经审查复盘后沉淀资产">
+      <defs><marker id="ah" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#6e6e73"/></marker></defs>
+      <rect x="20" y="24" width="120" height="46" rx="12" fill="#fff" stroke="#d2d2d7"/>
+      <text x="80" y="52" text-anchor="middle" font-size="13" fill="#1d1d1f">本地模型</text>
+      <rect x="180" y="24" width="120" height="46" rx="12" fill="#fff" stroke="#d2d2d7"/>
+      <text x="240" y="52" text-anchor="middle" font-size="13" fill="#1d1d1f">远程模型</text>
+      <rect x="90" y="92" width="140" height="46" rx="12" fill="#1d1d1f"/>
+      <text x="160" y="120" text-anchor="middle" font-size="13" fill="#fff">智能体编排</text>
+      <rect x="20" y="160" width="120" height="42" rx="12" fill="#fff" stroke="#d2d2d7"/>
+      <text x="80" y="186" text-anchor="middle" font-size="12" fill="#3a3a3c">审查 · 反例</text>
+      <rect x="180" y="160" width="120" height="42" rx="12" fill="#fff" stroke="#d2d2d7"/>
+      <text x="240" y="186" text-anchor="middle" font-size="12" fill="#3a3a3c">沉淀复用资产</text>
+      <path d="M80,70 L120,92" stroke="#6e6e73" stroke-width="1.5" marker-end="url(#ah)"/>
+      <path d="M240,70 L200,92" stroke="#6e6e73" stroke-width="1.5" marker-end="url(#ah)"/>
+      <path d="M130,138 L90,160" stroke="#6e6e73" stroke-width="1.5" marker-end="url(#ah)"/>
+      <path d="M190,138 L230,160" stroke="#6e6e73" stroke-width="1.5" marker-end="url(#ah)"/>
+      <path d="M180,181 L150,138" stroke="#0071e3" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ah)"/>
+    </svg>
+  </div>`;
+  return `
+  <header class="hero wrap">
+    <div class="hero-split">
+      <div>
+        <div class="eyebrow">一手证据 · 2026-12-14</div>
+        <h1>个人 AI 工作流：把本地与远程模型、多智能体，放进一条可核验的回路</h1>
+        <p class="lead">围绕 HMI/UX 转型，调研在本地客户端管理模型与智能体的开源工作台；看清任务如何分配、执行、审查、恢复；并用一套思维模型核对方向，区分“能自己轻松解决”与“值得搭建能力”的部分。</p>
+        <div class="meta">
+          <span><b>调研对象</b> 20 个开源工作台</span>
+          <span><b>评分权重</b> 适配 40 · 协同 30 · 恢复 20 · 维护 10</span>
+          <span><b>本机试跑</b> 推理基线已通；2 个框架结构实测</span>
+        </div>
+      </div>
+      ${art}
+    </div>
+  </header>
+  <section class="wrap">
+    <div class="chips">
+      <div class="chip"><div class="n">20</div><div class="l">纳入核验工作台</div></div>
+      <div class="chip"><div class="n">3</div><div class="l">进入本机试跑的前排</div></div>
+      <div class="chip"><div class="n">2</div><div class="l">归档/停维风险项</div></div>
+      <div class="chip"><div class="n">20</div><div class="l">转型风险与解法</div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card reveal"><h3>真正的差别</h3><p>分水岭不是谁 prompt 写得好，而是谁定义评价标准、谁掌握验证回路、谁控制目标函数。AI 负责生成与反证，人守住价值判断与风险底线。</p></div>
+      <div class="card reveal"><h3>怎么读这份站</h3><p>先看“专家标准”明确什么算可信；再看“分层用法”对齐能力位置；“20 工作台”给选型证据；“转型清单”与“模型核对”做方向自检；末页是价值与数据验证方法。</p></div>
+    </div>
+  </section>`;
+}
+
+function viewStandard(){
+  const pts=[
+    ["专家额外会做什么","先定义“什么算正确”：评估维度、通过标准、裁判口径；素材审计区分一手/二手；建验证回路留失败案例；主动找反例与边界；提取隐性经验；数据与视图分离并标注失效条件；先界定受众场景；声明能力圈与不承诺事项。"],
+    ["从哪些一手素材入手","仓库本体（源码/README/commit/issue/release/LICENSE/依赖更新）；官方规范与模型卡；自己的原始业务记录；社区一手原帖；本机运行证据；两个以上独立来源交叉核验。排除二手综述、营销稿、无出处榜单与 AI 汇总文。"],
+    ["方法与专业工具","方法：第一性拆解、反馈回路、对照消融、评估集(LLM-as-judge)、红队对抗、证据分级、可追溯矩阵。工具：git/gh、本地+远程模型客户端、Agent 框架（编排/记忆/工具）、评估测试、日志追踪、静态站点与机制图绘制。"],
+    ["除你我之外的可信依据","可复现试跑记录（命令/模型/输入/输出/耗时/人工修改）；外部标准对照（规范/Benchmark/文档版本）；可检验量化指标；第三方痕迹（issue/commit/license/更新时间）；多来源交叉核验；反例与未验证项显式留痕。"],
+  ];
+  return `
+  <section class="wrap">
+    <h2>专家标准：先立可信，再做内容</h2>
+    <p class="sec-sub">动手前先回答四件事：专家多做什么、从什么一手素材入手、用什么方法工具、有什么外部依据能证明结果可信。</p>
+    <div class="grid g2">
+      ${pts.map(p=>`<div class="card reveal"><h3>${esc(p[0])}</h3><p>${esc(p[1])}</p></div>`).join("")}
+    </div>
+    <div class="card reveal" style="margin-top:16px">
+      <h3>深化后的需求标准</h3>
+      <p>① 先立标准：评估维度、权重、通过标准与证据等级，结论可对照复核。② 一手取证：以仓库本体与官方文档为准，记录链接/版本/license/更新。③ 逐项核验：说明分配、执行、审查、恢复；前 3 名本机试跑，缺凭证项标未验证并给复现步骤。④ 对抗反例：主动找失效条件与边界，显式列不适用场景。⑤ 隐性经验：附可借用做法与约束条件。⑥ 可维护结构：数据视图分离，标注时间与失效条件。⑦ 价值可验证：末页说明价值、有效性、必要性与复盘数据。⑧ 边界声明：标注 AI 辅助 + 人工决策过程。</p>
+    </div>
+  </section>`;
+}
+
+function viewTiers(){
+  return `
+  <section class="wrap">
+    <h2>分层用法：AI 承担的执行比例随层级下降，反证/推演/评估比例上升</h2>
+    <p class="sec-sub">越往上，人越守住目标函数、价值判断与风险底线；AI 不再只写初稿，而是跑实验、当红队、做沙盘推演。</p>
+    ${TIERS.map((t,i)=>`
+      <div class="tier t${i+1} reveal">
+        <h3>${esc(t.t)}<span class="range">${esc(t.role)}</span></h3>
+        <p class="muted" style="margin:6px 0">${esc(t.pos)}</p>
+        <ul>${t.use.map(u=>`<li>${esc(u)}</li>`).join("")}</ul>
+        <p class="note">${esc(t.trap)}</p>
+      </div>`).join("")}
+    <div class="band reveal">
+      <h2>落到个人：六层工作流</h2>
+      <p class="sec-sub">以 HMI/UX 转型为场景，把方案生成、评审、复盘做成可恢复的流程。</p>
+      <div class="flow">
+        ${["输入层：一手素材（岗位 JD、面试反馈、作品集版本时间线、规范原文、复盘笔记）",
+           "生成层：AI 出初稿（方案流程、交互说明、文档、代码原型、动效意图）",
+           "验证层：自建评估标准 + 多模型交叉 + 测试用例；人工校准裁判",
+           "对抗层：AI 站对立面，攻击假设、推演最坏情况、找失效条件与反例",
+           "沉淀层：评估集、模板、反例库、复盘记录——可复利复用的资产",
+           "权责层：人守目标函数、价值判断、风险底线；AI 负责生成与反证"
+          ].map((s,i)=>`<div class="step"><div class="idx">${i+1}</div><div><h4>${esc(s.split("：")[0])}</h4><p>${esc(s.split("：")[1])}</p></div></div>`).join("")}
+      </div>
+    </div>
+  </section>`;
+}
+
+const CAT={1:"自主任务控制台",2:"编排框架",3:"编排平台",4:"模型客户端",5:"编排框架",6:"模型客户端",7:"持久恢复",8:"编排框架",9:"知识管线",10:"记忆层",11:"终端 agent",12:"记忆 agent",13:"助手平台",14:"浏览器 agent",15:"研究框架",16:"编排框架",17:"终端编程",18:"模型客户端",19:"已归档",20:"已停维"};
+function viewWorkbench(){
+  const rows=WB.map(w=>`
+    <tr>
+      <td class="score">${w.r}</td>
+      <td><div class="repo">${esc(w.name)}</div><div class="muted">${esc(w.repo)}</div><span class="cat">${esc(CAT[w.r])}</span></td>
+      <td>${esc(w.ver)}</td>
+      <td class="score">${w.stars}</td>
+      <td>${esc(w.lic)}</td>
+      <td class="score">${w.s.biz}</td>
+      <td class="score">${w.s.coop}</td>
+      <td class="score">${w.s.rec}</td>
+      <td class="score">${w.s.maint}</td>
+      <td class="total score">${w.total}<div class="bar"><i style="width:${w.total}%"></i></div></td>
+      <td>${badge(w.ev)}</td>
+    </tr>`).join("");
+  const acc=WB.map(w=>`
+    <div class="acc ${w.r<=3?"open":""}" data-r="${w.r}">
+      <button class="acc-head">
+        <span class="rank">${w.r}</span>
+        <span class="name">${esc(w.name)}</span>
+        <span class="meta">${esc(CAT[w.r])} · ${esc(w.repo)} · ${esc(w.ver)} · ${esc(w.lic)}</span>
+      </button>
+      <div class="acc-body">
+        <dl class="row"><dt>运行位置</dt><dd>客户端/推理/交接/数据：${esc(w.mech)}</dd></dl>
+        <dl class="row"><dt>选模模式</dt><dd>${esc(w.mode)}</dd></dl>
+        <dl class="row"><dt>可借用做法</dt><dd>${esc(w.borrow)}</dd></dl>
+        <div class="diagram">${w.diag}</div>
+        <dl class="row"><dt>证据等级</dt><dd>${badge(w.ev)} ｜ 最近推送 ${esc(w.pushed)}</dd></dl>
+        <p class="note">链接：<a href="${w.url}" target="_blank" rel="noopener">${esc(w.repo)}</a></p>
+      </div>
+    </div>`).join("");
+  return `
+  <section class="wrap">
+    <h2>20 个工作台：选型证据与机制图解</h2>
+    <p class="sec-sub">评分：业务适配 40% · 本地/远程协同 30% · 运行追踪与恢复 20% · 维护与许可 10%。Stars 仅作同分参考。检索日期 2026-12-14。</p>
+    <div class="legend">
+      <span><span class="badge ok">实测通过</span> 本机安装/导入/运行通过断言</span>
+      <span><span class="badge warn">实测受限</span> 环境或缺凭证未跑通，已记原因</span>
+      <span><span class="badge amber">停滞/待核验</span> 更新放缓或许可待核对</span>
+      <span><span class="badge gray">源码/文档可见</span> 机制来自一手资料，未本机运行</span>
+    </div>
+    <div class="tbl-wrap reveal"><table>
+      <thead><tr><th>#</th><th>项目</th><th>版本</th><th>Stars</th><th>许可</th><th>适配40</th><th>协同30</th><th>恢复20</th><th>维护10</th><th>总分</th><th>证据</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>
+
+    <h3 style="margin:26px 0 6px">逐项图解与借用做法</h3>
+    ${acc}
+
+    <div class="card reveal" style="margin-top:18px">
+      <h3>三条路径总图：正常执行 · 超时失败 · 人工退回</h3>
+      <div class="diagram">
+        <span class="node">输入：脱敏样例 + 评审标准</span> <span class="arr">▼</span> <span class="node">分配：选后端/角色/节点</span><br><br>
+        <span class="node">正常：执行→审查→留痕，产物入库，轨迹可查</span><br>
+        <span class="node">超时/失败：断点/检查点保留产物，重试或换后端续跑</span><br>
+        <span class="node">人工退回：中断点挂起，状态可查，人工修改后继续或回退</span><br><br>
+        <span class="arr">▼</span> <span class="node">验收：对照标准 · 记录反例与未验证项 · 沉淀复用资产</span>
+      </div>
+    </div>
+
+    <div class="grid g2 reveal" style="margin-top:16px">
+      <div class="card"><h3>本机试跑记录（2026-12-14）</h3>
+        <p class="muted">本地推理基线：Ollama deepseek-r1:1.5b，1.55s 回复，实测通过。</p>
+        <p class="muted">LangGraph 1.3.3：venv 安装、导入、两节点图编译与状态流转，断言通过；框架内未接真实模型。</p>
+        <p class="muted">Agno v3.3.3：导入与 Agent 结构参数可见；模型实跑与 PG 持久化未验证。</p>
+        <p class="muted">OpenHands v1.54.0：前置受限（Node 需 24，当前 22；无 uv；无 Docker），未安装启动。</p>
+      </div>
+      <div class="card"><h3>最值得移植的机制</h3>
+        <p><b>LangGraph 的“检查点 + 中断点”</b>：每个环节落检查点可断点恢复，关键节点设人工中断点审查状态。最贴合个人 AI 工作流——长流程打断后能从最近节点续跑，人工始终握有审查与退回权。</p>
+        <p class="note">局限：Stars 未做增长趋势校正；open-webui / lobehub 许可待核验；基准成绩来自官方站点未复测；未接远程模型凭证，框架内真实模型调用均记未验证。</p>
+      </div>
+    </div>
+  </section>`;
+}
+
+function viewChecklist(){
+  return `
+  <section class="wrap">
+    <h2>转型清单：第一性七问 + 20 条风险解法</h2>
+    <p class="sec-sub">先拆掉惯例与沉没成本，再用风险清单盯住执行过程。</p>
+    <div class="grid g2">
+      ${CHECKLIST.map((c,i)=>`<div class="card reveal"><h3>Q${i+1} · ${esc(c[0])}</h3><p>${esc(c[1])}</p></div>`).join("")}
+    </div>
+    <div class="card reveal" style="margin-top:16px">
+      <h3>结论与立即行动</h3>
+      <p>真问题是决策质量与 AI 能力放大；高价值环节是评估标准与验证回路，不是视觉包装或工具全集。</p>
+      <p class="muted">① 本周完成 3 个可投递 HMI 案例的够用版；② 固定“投递数 + 面试反馈”为进度指标；③ 每个案例写清约束条件与 AI 辅助决策过程；④ 新开想法先记录，不改当前优先级。</p>
+    </div>
+    <h3 style="margin:26px 0 6px">20 条风险与解法</h3>
+    <div class="card reveal">
+      ${RISKS.map((r,i)=>`<div class="risk"><div class="num">${i+1}</div><div><h4>${esc(r[0])}</h4><p>${esc(r[1])}</p></div></div>`).join("")}
+    </div>
+  </section>`;
+}
+
+function viewModels(){
+  const cls={ok:"ok",amber:"amber",warn:"warn"};
+  const lab={ok:"已覆盖",amber:"部分",warn:"待补"};
+  return `
+  <section class="wrap">
+    <h2>思维模型核对：用 19 项模型检查站点方向</h2>
+    <p class="sec-sub">每个模型对应一条核对问题与站点落点；待补项在对应模块并入一句核对提示，不单独展开。</p>
+    <div class="tbl-wrap reveal"><table>
+      <thead><tr><th>#</th><th>模型</th><th>核对问题</th><th>站点落点</th><th>状态</th></tr></thead>
+      <tbody>${MODELS.map((m,i)=>`<tr>
+        <td class="score">${i+1}</td><td><b>${esc(m[0])}</b></td><td>${esc(m[1])}</td><td>${esc(m[2])}</td>
+        <td><span class="badge ${cls[m[3]]}">${lab[m[3]]}</span></td></tr>`).join("")}
+      </tbody>
+    </table></div>
+    <div class="grid g3 reveal" style="margin-top:16px">
+      <div class="card"><h3>待补 · 均值回归</h3><p>复盘节奏补一句：单次面试/反馈好坏不代表趋势，以 90 天区间数据为准。</p></div>
+      <div class="card"><h3>待补 · 峰终定律</h3><p>案例与面试叙事补“高点设计 + 收尾结论”两节。</p></div>
+      <div class="card"><h3>待补 · 囚徒困境</h3><p>补协作博弈检查项：团队配合中的个体最优 vs 集体最优。</p></div>
+    </div>
+    <p class="note">原清单第 13 项“元偏误”并入认知偏误清单；全表对应原 20 个模型，合并项已标注。</p>
+  </section>`;
+}
+
+function viewScale(){
+  return `
+  <section class="wrap">
+    <h2>100 倍能力分析：第一性原理重审系统（不改代码）</h2>
+    <p class="sec-sub">在不增加资源、不牺牲功能/正确性/稳定性/可维护性的前提下，从不可推翻的约束出发，找系统真正的效率与质量极限。</p>
+    <div class="chips">
+      <div class="chip"><div class="n">58.9KB</div><div class="l">单文件体积（实测）</div></div>
+      <div class="chip"><div class="n">718</div><div class="l">代码行数（实测）</div></div>
+      <div class="chip"><div class="n">20</div><div class="l">核验工作台项</div></div>
+      <div class="chip"><div class="n">8</div><div class="l">站点视图</div></div>
+    </div>
+    <div class="grid g2">
+      <div class="card reveal"><h3>① 拆到基础单元</h3><p>系统最小可检验单元 = 一份素材 + 一条标准 + 一条验证记录 + 一个反例。能力上限不取决于生成速度，而取决于标准可否复用、验证回路可否自动跑、失败案例可否沉淀为规则。</p></div>
+      <div class="card reveal"><h3>② 现状瓶颈定位</h3><p>瓶颈不在“写不出来”，而在：标准分散在对话里、缺少可复现对照、反例未结构化、验证依赖人工通读。重复劳动集中在素材整理、初稿生成、格式搬运。</p></div>
+      <div class="card reveal"><h3>③ 极限方向（不增资源）</h3><p>把评估标准、模板、反例库抽成可复用资产；回路改为“生成→对照标准→自动标记缺口→人工复核”；素材与视图分离，一次录入多处复用；失败案例回写规则，形成复利。</p></div>
+      <div class="card reveal"><h3>④ 边界与不可牺牲项</h3><p>正确性：结论必须可追溯一手证据；稳定性：断点可恢复、产物不丢；可维护性：数据视图分离、标注失效条件。不为提速牺牲人工审查点与边界声明。</p></div>
+    </div>
+    <div class="card reveal" style="margin-top:16px">
+      <h3>收益评估与验证方法（待站点上线后用真实数据回填）</h3>
+      <p class="muted">指标：单案例从素材到可投递的耗时、一次评审检出的问题数、反例库复用次数、投递→回复→面试转化率。</p>
+      <p class="muted">验证：同一脱敏样例分别走“手工流程”与“标准+模板流程”对照；记录耗时、人工修改点、漏检项；以 90 天为周期看趋势，不以单次结果下结论。</p>
+      <p class="note">基线为站点实测值（体积/行数/核验项/视图数）；本页只做分析，不修改任何实现；框架内真实模型调用仍记未验证。</p>
+    </div>
+  </section>`;
+}
+
+function viewValue(){
+  const items=[
+    ["专家标准（第一件事）","把“什么算可信”前置，避免二手汇编与无核验结论。","有效性：结论均可对照标准与一手证据复核。","必要性：缺标准则选型与复盘无法复用。","验证：抽查结论是否附来源、版本、证据等级；反例与未验证项是否显式列出。"],
+    ["分层用法（第二件事）","对齐个人当前能力位置，明确向上突破的卡点。","有效性：对照四层定位自身 AI 承担比例。","必要性：避免停留在“提示词使用者”。","验证：能否说清自己所在层级、下一层级的差距与具体动作。"],
+    ["20 工作台核验（第三件事）","为本地/远程模型与多智能体选型提供一手证据。","有效性：每项含机制、借用做法、证据等级与试跑记录。","必要性：工具分散、停维风险高，需逐项核验。","验证：复现试跑命令；核对版本、license、最近推送；复测官方基准成绩。"],
+    ["转型清单（第四/七件事）","盯住执行过程，规避瘫痪、完美主义与沉没成本。","有效性：20 条风险对应可执行解法。","必要性：转型失败多来自过程漂移而非能力不足。","验证：每周记录投递数、回复率、面试反馈；对照风险清单复盘。"],
+    ["模型核对（第八件事）","用思维模型自检方向，避开认知偏误。","有效性：每项模型对应核对问题与落点。","必要性：单一直觉判断易受确认偏误影响。","验证：待补项是否并入对应模块；关键决策是否经过反证检查。"],
+    ["100 倍分析（第六件事）","找到不增资源前提下的效率与质量极限方向。","有效性：区分生成瓶颈与验证瓶颈。","必要性：避免在低杠杆环节持续投入。","验证：对照实验前后耗时、漏检项、资产复用次数。"],
+  ];
+  return `
+  <section class="wrap">
+    <h2>价值验证：每一部分为什么有价值、如何证明有效</h2>
+    <p class="sec-sub">本页不写入站点对外功能说明，仅作为交付后的核对依据：价值、有效性、必要性与数据验证方法。</p>
+    ${items.map(it=>`
+      <div class="value-item reveal">
+        <h3>${esc(it[0])}</h3>
+        <p>${esc(it[1])}</p>
+        <div class="vgrid">
+          <div><b>有效性</b><span>${esc(it[2].replace("有效性：",""))}</span></div>
+          <div><b>必要性</b><span>${esc(it[3].replace("必要性：",""))}</span></div>
+          <div><b>验证方法</b><span>${esc(it[4].replace("验证：",""))}</span></div>
+        </div>
+      </div>`).join("")}
+    <div class="card reveal" style="margin-top:16px">
+      <h3>总体数据与复盘安排</h3>
+      <p class="muted">主要指标：投递数量、回复率、面试反馈、案例完成度、反例库复用次数。</p>
+      <p class="muted">复盘节奏：每周一次对照风险清单；每 90 天看区间趋势（均值回归，不以单次结果定论）；工具与标准随复盘更新，标注失效条件。</p>
+      <p class="note">边界：本站为参考与自检工具，不构成求职、合规或技术承诺；AI 辅助部分均为“AI 辅助 + 人工决策”，能力圈外事项标注待核验。</p>
+    </div>
+  </section>`;
+}
+
+const VIEWS={home:viewHome,standard:viewStandard,tiers:viewTiers,workbench:viewWorkbench,checklist:viewChecklist,models:viewModels,scale:viewScale,value:viewValue};
+
+function route(){
+  const id=(location.hash||"#/home").replace("#/","");
+  const fn=VIEWS[id]||viewHome;
+  app.innerHTML=fn();
+  document.querySelectorAll(".nav-links button").forEach(b=>b.classList.toggle("active",b.dataset.id===id));
+  window.scrollTo({top:0,behavior:"smooth"});
+  observeReveal();
+  // accordion
+  app.querySelectorAll(".acc-head").forEach(h=>h.onclick=()=>h.parentElement.classList.toggle("open"));
+}
+
+let io;
+function observeReveal(){
+  if(!io) io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+  app.querySelectorAll(".reveal").forEach(el=>io.observe(el));
+}
+
+window.addEventListener("hashchange",route);
+route();
+</script>
+</body>
+</html>
