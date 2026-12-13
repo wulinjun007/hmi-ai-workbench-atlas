@@ -86,6 +86,7 @@ td .repo{font-weight:600}
 .diagram{background:#fafafa;border:1px solid var(--line);border-radius:var(--radius-sm);padding:16px;margin:12px 0;font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:12.5px;line-height:1.7;color:var(--ink2);overflow-x:auto}
 .diagram .node{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:6px 10px;display:inline-block;margin:3px 0}
 .diagram .arr{color:var(--sub)}
+.diagram .diag-tag{display:inline-block;font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:2px 8px;margin-bottom:10px}
 
 /* ===== accordion ===== */
 .acc{border:1px solid var(--line);border-radius:var(--radius);background:var(--card);margin:12px 0;overflow:hidden}
@@ -571,7 +572,7 @@ function viewWorkbench(){
         <dl class="row"><dt>选模模式</dt><dd>${esc(w.mode)}</dd></dl>
         <dl class="row"><dt>可借用做法</dt><dd>${esc(w.borrow)}</dd></dl>
         <dl class="row"><dt>试跑指令</dt><dd>${esc(TRIAL[w.r])}</dd></dl>
-        <div class="diagram">${w.diag}</div>
+        <div class="diagram"><div class="diag-tag">机制示意（据一手资料重绘，非官方截图）</div>${w.diag}</div>
         <dl class="row"><dt>证据等级</dt><dd>${badge(w.ev)} ｜ 最近推送 ${esc(w.pushed)}</dd></dl>
         <p class="note">链接：<a href="${w.url}" target="_blank" rel="noopener">${esc(w.repo)}</a></p>
       </div>
@@ -580,6 +581,7 @@ function viewWorkbench(){
   <section class="wrap">
     <h2>20 个工作台：选型证据与机制图解</h2>
     <p class="sec-sub">评分：业务适配 40% · 本地/远程协同 30% · 运行追踪与恢复 20% · 维护与许可 10%。Stars 仅作同分参考。检索日期 2026-12-14。</p>
+    <p class="note">主要查询词（中文）：AI agent 工作台、本地/远程模型管理、多智能体编排、记忆与会话恢复；（英文）：multi-agent framework、local &amp; remote model orchestrator、memory layer、resume / state persistence。纳入范围：可在本地客户端接入本地或远程模型、支持多智能体分工且可运行或可读源码的开源项目；闭源商业产品与纯 SDK 不作为独立工作台入选。</p>
     <div class="legend">
       <span><span class="badge ok">实测通过</span> 本机安装/导入/运行通过断言</span>
       <span><span class="badge warn">实测受限</span> 环境或缺凭证未跑通，已记原因</span>
@@ -669,8 +671,8 @@ function viewScale(){
     <h2>100 倍能力分析：第一性原理重审系统（不改代码）</h2>
     <p class="sec-sub">在不增加资源、不牺牲功能/正确性/稳定性/可维护性的前提下，从不可推翻的约束出发，找系统真正的效率与质量极限。</p>
     <div class="chips">
-      <div class="chip"><div class="n">58.9KB</div><div class="l">单文件体积（实测）</div></div>
-      <div class="chip"><div class="n">718</div><div class="l">代码行数（实测）</div></div>
+      <div class="chip"><div class="n">61.6KB</div><div class="l">单文件体积（实测）</div></div>
+      <div class="chip"><div class="n">749</div><div class="l">代码行数（实测）</div></div>
       <div class="chip"><div class="n">20</div><div class="l">核验工作台项</div></div>
       <div class="chip"><div class="n">8</div><div class="l">站点视图</div></div>
     </div>
